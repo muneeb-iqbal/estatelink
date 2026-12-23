@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+data/mongo/
+data/uploads/*
+!data/uploads/.gitkeep
+.env
+data/.jwt-secret
+*.log

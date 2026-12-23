@@ -1,0 +1,23 @@
+# EstateLink online copy — one Node web service serving API + built client.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repository.
+# Then fill in the secret env vars (see DEPLOYMENT-GUIDE.md). The offline
+# laptop demo does not use this file at all.
+services:
+  - type: web
+    name: estatelink
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string (secret)
+      - key: JWT_SECRET
+        generateValue: true # Render generates a strong random secret
+      - key: GOOGLE_CLIENT_ID
+        sync: false # Google OAuth web client ID (server verification)
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false # same client ID, baked into the client at build time

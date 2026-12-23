@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="EstateLink — buy, sell and rent homes across Pakistan." />
+    <meta name="theme-color" content="#fbfaf6" />
+    <title>EstateLink — Homes across Pakistan</title>
+    <script>
+      // Apply the saved theme (or the system preference) before first paint,
+      // so there is no light flash for dark-mode users.
+      (function () {
+        try {
+          var saved = localStorage.getItem('estatelink-theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.background = theme === 'dark' ? '#0d1512' : '#fbfaf6';
+        } catch (e) { /* localStorage unavailable: default light theme */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
