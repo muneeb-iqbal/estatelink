@@ -5,8 +5,8 @@ import { HttpError } from './http.js';
 
 export const COOKIE_NAME = 'estatelink_session';
 
-export function issueSession(res, user) {
-  const token = jwt.sign({ sub: user._id.toString(), role: user.role }, config.jwtSecret, {
+export function issueSession(res, user, via = 'password') {
+  const token = jwt.sign({ sub: user._id.toString(), role: user.role, via }, config.jwtSecret, {
     expiresIn: '24h',
   });
   res.cookie(COOKIE_NAME, token, {
@@ -28,6 +28,7 @@ export async function attachUser(req, _res, next) {
     if (token) {
       const payload = jwt.verify(token, config.jwtSecret);
       req.user = await User.findById(payload.sub);
+      req.authVia = payload.via || 'password';
     }
   } catch {
     req.user = null;

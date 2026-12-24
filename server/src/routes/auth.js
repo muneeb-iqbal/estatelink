@@ -100,7 +100,7 @@ router.post('/google', rateLimit, asyncRoute(async (req, res) => {
     user.role = 'admin';
     await user.save();
   }
-  issueSession(res, user);
+  issueSession(res, user, 'google');
   res.json({ user: user.toPublic() });
 }));
 
@@ -113,6 +113,14 @@ router.get('/me', requireAuth, (req, res) => res.json({ user: req.user.toPublic(
 
 router.patch('/me', requireAuth, asyncRoute(async (req, res) => {
   const user = await User.findById(req.user._id).select('+passwordHash');
+  // Owner admin account: email/password can only be changed from a
+  // Google-verified session, so a shared demo password cannot lock
+  // the owner out.
+  const adminEmail = (process.env.ADMIN_EMAIL || 'estatelink.fyp@gmail.com').toLowerCase();
+  if (user.email === adminEmail && req.authVia !== 'google'
+    && (req.body.password || req.body.email !== undefined)) {
+    throw new HttpError(403, 'Sign in with Google to change this account email or password.');
+  }
   if (req.body.name !== undefined) user.name = cleanString(req.body.name, 'Name', { min: 2, max: 60 });
   if (req.body.contactPhone !== undefined) {
     const contactPhone = cleanString(req.body.contactPhone, 'Contact phone', { max: 24 });
