@@ -87,10 +87,17 @@ router.post('/google', rateLimit, asyncRoute(async (req, res) => {
       avatarUrl: profile.avatarUrl,
       authProvider: 'google',
       googleId: profile.googleId,
+      role: profile.email === (process.env.ADMIN_EMAIL || 'estatelink.fyp@gmail.com').toLowerCase() ? 'admin' : 'user',
     });
   } else if (!user.googleId) {
     user.googleId = profile.googleId;
     if (!user.avatarUrl && profile.avatarUrl) user.avatarUrl = profile.avatarUrl;
+    await user.save();
+  }
+  // Project owner admin: only via Google-verified email, never plain signup.
+  const adminEmail = (process.env.ADMIN_EMAIL || 'estatelink.fyp@gmail.com').toLowerCase();
+  if (profile.email === adminEmail && user.role !== 'admin') {
+    user.role = 'admin';
     await user.save();
   }
   issueSession(res, user);
