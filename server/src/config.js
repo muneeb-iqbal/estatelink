@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const rootDir = path.resolve(here, '..', '..');
 export const dataDir = path.join(rootDir, 'data');
-export const uploadsDir = path.join(dataDir, 'uploads');
+export const uploadsDir = process.env.VERCEL
+  ? path.join('/tmp', 'estatelink-uploads')
+  : path.join(dataDir, 'uploads');
 export const clientDist = path.join(rootDir, 'client', 'dist');
 export const seedAssetsDir = path.join(rootDir, 'server', 'public', 'seed');
 

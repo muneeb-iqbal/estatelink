@@ -4,9 +4,16 @@ import mongoose from 'mongoose';
 import { config, dataDir } from './config.js';
 
 let memoryServer = null;
+let connecting = null;
 
 export async function connectDatabase(uriOverride = '') {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
+  if (connecting) return connecting;
+  connecting = connectDatabaseOnce(uriOverride).finally(() => { connecting = null; });
+  return connecting;
+}
+
+async function connectDatabaseOnce(uriOverride = '') {
   let uri = uriOverride || config.mongoUri;
   if (!uri) {
     // Proof-machine fallback: a real MongoDB binary with persistent on-disk data.
