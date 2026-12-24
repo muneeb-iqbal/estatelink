@@ -51,7 +51,7 @@ export default function Home() {
             <span>✓ Real database listings</span><span>✓ Owner contact</span><span>✓ Saved homes</span>
           </div>
         </div>
-        <img src="/seed/house-canal-1.svg" alt="Illustrated EstateLink family house near Canal Road, Bahawalnagar" />
+        <img src="/seed/bungalow-bahawalpur-1.jpg" alt="Family bungalow with a front lawn in Bahawalpur" />
       </section>
       {error && <p className="notice error section" role="alert">{error}</p>}
       {loading && <p className="section" aria-busy="true">Loading homes…</p>}
