@@ -20,7 +20,10 @@ export const config = {
   isProduction: process.env.NODE_ENV === 'production',
   // Read live so tests / hosting dashboards can set it without code changes.
   get googleClientId() {
-    return (process.env.GOOGLE_CLIENT_ID || '').trim();
+    // Public Client ID fallback so laptop and online copies match;
+    // GOOGLE_CLIENT_ID env still overrides it.
+    return (process.env.GOOGLE_CLIENT_ID
+      || '384917979394-vm8b18lgi541rsub3t24poptfukb7rda.apps.googleusercontent.com').trim();
   },
   get trustProxy() {
     return process.env.TRUST_PROXY === 'true' || this.isProduction;

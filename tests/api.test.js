@@ -86,7 +86,7 @@ after(async () => {
 test('health and seeded browse: 14 listings, 3 local images each', async () => {
   const health = await request(app).get('/api/health').expect(200);
   assert.equal(health.body.ok, true);
-  assert.equal(health.body.googleSignIn, 'not configured');
+  assert.equal(health.body.googleSignIn, 'configured');
 
   const all = await request(app).get('/api/listings?limit=24').expect(200);
   assert.equal(all.body.total, 14);
@@ -396,10 +396,10 @@ test('admin can delete a listing and a user (cascade); cannot delete self', asyn
     .set('Cookie', cookies.admin).send({}).expect(404);
 });
 
-test('Google endpoint: unconfigured 503, invalid token 401, no fake login', async () => {
+test('Google endpoint: configured by default, invalid token 401, no fake login', async () => {
   delete process.env.GOOGLE_CLIENT_ID;
   await request(app).post('/api/auth/google')
-    .send({ credential: 'x'.repeat(40) }).expect(503);
+    .send({ credential: 'x'.repeat(40) }).expect(401);
 
   process.env.GOOGLE_CLIENT_ID = 'test-client-id.apps.googleusercontent.com';
   try {

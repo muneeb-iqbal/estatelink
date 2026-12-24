@@ -9,7 +9,10 @@ import { useAuth } from '../hooks.js';
 // offline laptop demo never depends on Google. The ID token is verified by
 // our server (POST /api/auth/google) before any session is issued.
 export default function GoogleButton({ returnTo }) {
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  // Public Client ID (not a secret): same on laptop and online so both
+  // copies behave identically; env can still override it.
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+    || '384917979394-vm8b18lgi541rsub3t24poptfukb7rda.apps.googleusercontent.com';
   const holder = useRef(null);
   const [error, setError] = useState('');
   const { setUser } = useAuth();
@@ -36,7 +39,7 @@ export default function GoogleButton({ returnTo }) {
       if (cancelled || !window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({ client_id: clientId, callback: handleCredential });
       window.google.accounts.id.renderButton(holder.current, {
-        theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 320,
+        theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', width: 320,
       });
     }
 
