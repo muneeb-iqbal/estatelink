@@ -8,6 +8,7 @@ import Favourites from './pages/Favourites.jsx';
 import Home from './pages/Home.jsx';
 import ListingDetail from './pages/ListingDetail.jsx';
 import ListingForm from './pages/ListingForm.jsx';
+import Policy from './pages/Policy.jsx';
 import Search from './pages/Search.jsx';
 
 export default function App() {
@@ -20,6 +21,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Policy kind="privacy" />} />
+          <Route path="/terms" element={<Policy kind="terms" />} />
           <Route path="/login" element={<Auth mode="login" />} />
           <Route path="/register" element={<Auth mode="register" />} />
           <Route path="/account" element={<Account />} />
@@ -41,7 +44,7 @@ export default function App() {
       </main>
       <footer>
         <strong>EstateLink</strong> · Real Estate Marketplace · Final Year Project,
-        Islamia University Bahawalpur (Bahawalnagar Campus)
+        Islamia University Bahawalpur (Bahawalnagar Campus) · <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link>
       </footer>
     </>
   );
