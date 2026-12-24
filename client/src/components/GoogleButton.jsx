@@ -39,7 +39,7 @@ export default function GoogleButton({ returnTo }) {
       if (cancelled || !window.google?.accounts?.id) return;
       window.google.accounts.id.initialize({ client_id: clientId, callback: handleCredential });
       window.google.accounts.id.renderButton(holder.current, {
-        theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', width: 320,
+        theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 320,
       });
     }
 
